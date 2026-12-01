@@ -12,10 +12,14 @@ const ENTRY =
 
 // Gate check: the entry must be 1-199 characters, not only whitespace,
 // and a single line (no newline characters — the judge reads one line).
+// It must also have no leading or trailing whitespace: a stray space at
+// either end would silently burn part of the 199-character budget and
+// make the line look padded.
 if (
   ENTRY.length < 1 ||
   ENTRY.length > 199 ||
   ENTRY.trim().length === 0 ||
+  ENTRY !== ENTRY.trim() ||
   /[\r\n]/.test(ENTRY)
 ) {
   throw new Error(
